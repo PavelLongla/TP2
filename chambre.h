@@ -14,6 +14,7 @@ class Chambre {
     int numero() const ;
     std::string type() const ;
     double prixNuitee() const ;
+    bool modifierPrix(double new_price) ;
 };
 
 #endif

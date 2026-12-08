@@ -18,3 +18,12 @@ Chambre::Chambre(int numero, const std::string& type, double prix_nuitee): numer
 int Chambre::numero() const { return numero_ ;}
 std::string Chambre::type() const { return type_ ;}
 double Chambre::prixNuitee() const { return prix_nuitee_ ;}
+
+bool Chambre::modifierPrix(double new_price) {
+    if (new_price < 0){
+        return false ;
+    }
+
+    prix_nuitee_ = new_price ;
+    return true ;
+}

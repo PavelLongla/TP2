@@ -1,7 +1,7 @@
 #include "chambre.h"
 #include <stdexcept>
 
-Chambre::Chambre(int numero, const std::string& type, double prix_nuitee): numero_(numero), type_(type), prix_nuitee_(prix_nuitee) {
+Chambre::Chambre(int numero, const std::string& type, double prix_nuitee): numero_(numero), type_(type), prix_nuitee_(prix_nuitee), est_disponible_(true) {
     if (numero_ < 0) {
         throw std::invalid_argument("Numero de chambre invalide");
     }
@@ -18,6 +18,7 @@ Chambre::Chambre(int numero, const std::string& type, double prix_nuitee): numer
 int Chambre::numero() const { return numero_ ;}
 std::string Chambre::type() const { return type_ ;}
 double Chambre::prixNuitee() const { return prix_nuitee_ ;}
+bool Chambre::estDisponible() const { return est_disponible_ ;}
 
 bool Chambre::modifierPrix(double new_price) {
     if (new_price < 0){
@@ -26,4 +27,12 @@ bool Chambre::modifierPrix(double new_price) {
 
     prix_nuitee_ = new_price ;
     return true ;
+}
+
+void Chambre::marquerDispo() {
+    est_disponible_ = true ;
+} ;
+
+void Chambre::marquerIndispo() {
+    est_disponible_ = false ;
 }

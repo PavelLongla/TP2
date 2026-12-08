@@ -13,7 +13,7 @@ Reservation::Reservation(Date& date_debut , int nombre_nuits, Hotel& hotel, Cham
     if(chambre.estDisponible() == false){
         throw std::invalid_argument("Chambre indisponible");
     }
-    
+
     chambre.marquerIndispo() ;
 }
 
@@ -22,4 +22,10 @@ int Reservation::nombreNuits() const { return nombre_nuits_ ;}
 std::string Reservation::idHotel() const { return id_hotel_ ;}
 int Reservation::idChambre() const { return id_chambre_ ;}
 std::string Reservation::idClient() const { return id_client_ ;}
+
+void Reservation::modifierDateSejour(Date& new_date) {
+    date_debut_.updateJour(new_date.jour());
+    date_debut_.updateMois(new_date.mois());
+    date_debut_.updateAnnee(new_date.annee());
+}
 

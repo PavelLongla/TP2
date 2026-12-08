@@ -21,7 +21,9 @@ class Reservation {
     std::string idHotel() const ;
     int idChambre() const ;
     std::string idClient() const ;
+    void modifierDateSejour(Date& new_date) ;
     double montantTotal() const ;
+
 };
 
 #endif 

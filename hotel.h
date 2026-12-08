@@ -1,0 +1,27 @@
+#ifndef HOTEL_H
+#define HOTEL_H
+
+#include "chambre.h"
+#include <string>
+#include <vector>
+
+class Hotel {
+    private :
+    std::string id_hotel_ ;
+    std::string nom_hotel_ ;
+    std::string ville_ ;
+    std::vector <Chambre> chambre_ ;
+
+    public :
+    Hotel(const std::string& id_hotel, const std::string& nom_hotel, const std::string& ville);
+    std::string idHotel() const ;
+    std::string nomHotel() const ;
+    std::string ville() const ;
+    std::vector <Chambre> chambre() const ;
+
+    bool ajouterChambre() ;
+    bool supprimerChambre() ;
+
+};
+
+#endif

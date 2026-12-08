@@ -1,7 +1,7 @@
 #ifndef DATE_H
 #define DATE_H
 
-//#include <string>
+#include <string>
 
 class Date {
     private :
@@ -18,6 +18,7 @@ class Date {
     void updateJour(int new_jour);
     void updateMois(int new_mois);
     void updateAnnee(int new_annee);
+    std::string displayDate() const ;
 
 };
 

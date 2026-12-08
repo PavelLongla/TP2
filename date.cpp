@@ -37,3 +37,7 @@ void Date::updateMois(int new_mois) {
 void Date::updateAnnee(int new_annee) {
     annee_ = new_annee ;
 }
+
+std::string Date::displayDate() const {
+    return std::to_string(jour_) + "/" + std::to_string(mois_) + "/" + std::to_string(annee_) ; 
+}

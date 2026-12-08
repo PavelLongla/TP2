@@ -11,6 +11,7 @@ class Hotel {
     std::string nom_hotel_ ;
     std::string ville_ ;
     std::vector <Chambre> chambre_ ;
+    int nbre_ ;
 
     public :
     Hotel(const std::string& id_hotel, const std::string& nom_hotel, const std::string& ville);
@@ -18,9 +19,11 @@ class Hotel {
     std::string nomHotel() const ;
     std::string ville() const ;
     std::vector <Chambre> chambre() const ;
+    int nbre() const ;
 
-    bool ajouterChambre() ;
-    bool supprimerChambre() ;
+    bool trouverChambre(Chambre chambre_t);
+    bool ajouterChambre(Chambre chambre_a) ;
+    bool supprimerChambre(Chambre chmabre_s) ;
 
 };
 

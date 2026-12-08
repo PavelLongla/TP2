@@ -1,0 +1,25 @@
+#include "reservation.h"
+#include <stdexcept>
+
+Reservation::Reservation(Date& date_debut , int nombre_nuits, Hotel& hotel, Chambre& chambre, Client& client) : date_debut_(date_debut), nombre_nuits_(nombre_nuits), id_hotel_(hotel.idHotel()), id_chambre_(chambre.numero()), id_client_(client.id()) {
+    if(nombre_nuits_ < 0) {
+        throw std::invalid_argument("Nombre de nuits du sejour invalide");
+    }
+
+    if(!hotel.trouverChambre(chambre)){
+        throw std::invalid_argument("Chambre introuvable");
+    }
+
+    if(chambre.estDisponible() == false){
+        throw std::invalid_argument("Chambre indisponible");
+    }
+    
+    chambre.marquerIndispo() ;
+}
+
+Date Reservation::dateDebut() const { return date_debut_ ;}
+int Reservation::nombreNuits() const { return nombre_nuits_ ;}
+std::string Reservation::idHotel() const { return id_hotel_ ;}
+int Reservation::idChambre() const { return id_chambre_ ;}
+std::string Reservation::idClient() const { return id_client_ ;}
+

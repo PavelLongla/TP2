@@ -1,0 +1,20 @@
+#include "chambre.h"
+#include <stdexcept>
+
+Chambre::Chambre(int numero, const std::string& type, double prix_nuitee): numero_(numero), type_(type), prix_nuitee_(prix_nuitee) {
+    if (numero_ < 0) {
+        throw std::invalid_argument("Numero de chambre invalide");
+    }
+
+    if (type_.empty()){
+        throw std::invalid_argument("Une chambre doit avoir un type");
+    }
+
+    if (prix_nuitee_ < 0){
+        throw std::invalid_argument("Prix par nuit invalide");
+    }
+}
+
+int Chambre::numero() const { return numero_ ;}
+std::string Chambre::type() const { return type_ ;}
+double Chambre::prixNuitee() const { return prix_nuitee_ ;}

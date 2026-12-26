@@ -36,3 +36,8 @@ void Chambre::marquerDispo() {
 void Chambre::marquerIndispo() {
     est_disponible_ = false ;
 }
+
+std::ostream& operator<<(std::ostream& out, const Chambre& chambre) {
+    out << "chambre N° "<< chambre.numero() << ", Type : " << chambre.type() << ", Prix : " << chambre.prixNuitee() << " euro";
+    return out;
+}

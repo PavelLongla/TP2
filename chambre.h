@@ -2,6 +2,7 @@
 #define CHAMBRE_H
 
 #include <string>
+#include <ostream>
 
 class Chambre {
     private :
@@ -20,5 +21,7 @@ class Chambre {
     void marquerDispo() ;
     void marquerIndispo() ;
 };
+
+std::ostream& operator<<(std::ostream& out , const Chambre& chambre) ;
 
 #endif

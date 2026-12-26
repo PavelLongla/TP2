@@ -2,6 +2,7 @@
 #define CLIENT_H
 
 #include <string>
+#include <ostream>
 
 class Client {
     private :
@@ -17,5 +18,7 @@ class Client {
     std::string prenom() const ;
 
 };
+
+std::ostream& operator<<(std::ostream& out, const Client& client) ;
 
 #endif

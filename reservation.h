@@ -12,6 +12,7 @@ class Reservation {
     std::string id_hotel_ ;
     int id_chambre_ ;
     std::string id_client_ ;
+    double montant_chambre_;
     double montant_total_ ;
 
     public :
@@ -21,8 +22,11 @@ class Reservation {
     std::string idHotel() const ;
     int idChambre() const ;
     std::string idClient() const ;
-    void modifierDateSejour(Date& new_date) ;
+    double montantChambre() const ;
     double montantTotal() const ;
+
+    void modifierDateSejour(Date& new_date) ;
+    void calculMontantTotal() ;
 
 };
 

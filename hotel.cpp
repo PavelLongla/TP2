@@ -13,13 +13,14 @@ Hotel::Hotel(const std::string& id_hotel, const std::string& nom_hotel, const st
     if (ville_.empty()){
         throw std::invalid_argument("Un hotel doit avoir une ville");
     }
+    
 }
 
 std::string Hotel::idHotel() const { return id_hotel_ ;}
 std::string Hotel::nomHotel() const { return nom_hotel_ ;}
 std::string Hotel::ville() const {return ville_ ;}
 std::vector <Chambre> Hotel::chambre() const {return chambre_ ;}
-int Hotel::nbre() const { return nbre_ ;}
+//int Hotel::nbre() const { return nbre_ ;}
 
 bool Hotel::trouverChambre(Chambre chambre_t) {
     for ( size_t i = 0 ; i < chambre_.size() ; i++) {
@@ -46,7 +47,7 @@ bool Hotel::supprimerChambre(Chambre chambre_s) {
             num = i ;
         }
     }
-    nbre_ = num ;
+    //nbre_ = num ;
 
     if (num == -1) {
         return false ;
@@ -54,4 +55,9 @@ bool Hotel::supprimerChambre(Chambre chambre_s) {
 
     chambre_.erase(chambre_.begin() + num ) ;
     return true ;
+}
+
+std::ostream& operator<<(std::ostream& out, const Hotel& hotel) {
+    out << "id : " << hotel.idHotel() << ", Nom : " << hotel.nomHotel() << ", Ville : " << hotel.ville() ;
+    return out ;
 }
